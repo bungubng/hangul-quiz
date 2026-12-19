@@ -1,5 +1,7 @@
 // Dec 2026
 
+
+
 // question class
 class Q {
     constructor(letter, q_ans, category, answered) {
@@ -11,7 +13,7 @@ class Q {
 };
 
 // question bank
-const q_bank = [
+const Qbank = [
 
     new Q("ㄱ", ["g", "k"], "consonant"),
     new Q("ㄴ", ["n"], "consonant"),
@@ -57,20 +59,3 @@ const q_bank = [
     new Q("ㅟ", ["wi"], "vowel"),
     new Q("ㅢ", ["ui"], "vowel")
 ];
-
-// user quiz settings
-const mode = ["vowels", "consonants", "word_blocks"];
-
-const input_type = ["text", "button", "speech"];
-
-function createParagraph() {
-  const para = document.createElement("p");
-  para.textContent = "You clicked the button!";
-  document.body.appendChild(para);
-}
-
-const buttons = document.querySelectorAll("button");
-
-for (const button of buttons) {
-  button.addEventListener("click", createParagraph);
-}
