@@ -12,8 +12,9 @@
     <title>Hangul Quiz</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="real_icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
 
+    <script src="sidebar.js" defer></script>
     <script src="script.js" defer></script>
 
   </head>
@@ -32,7 +33,7 @@
           <p>    
             <button type="button">Vowels</button>
             <button type="button">Consonants</button>
-            <button type="button">Syllable blocks</button>
+        <!--<button type="button">Syllable blocks</button> -->
           </p>
         </div>
 
@@ -43,7 +44,7 @@
           <p>    
             <button type="button">Text</button>
             <button type="button">Button</button>
-            <button type="button">Speech *coming soon*</button>
+        <!--<button type="button">Speech</button>-->
           </p>
         </div>
 
@@ -56,6 +57,13 @@
       <section>
         <aside class="sidebar"> 
           <button type="button">sidebar-button</button>
+          <nav aria-label="sidebar-nav">
+            <ul>
+              <li><a href="/">Quiz</a></li>
+              <li><a href="/about.html">About</a></li>
+              <li></li>
+            </ul>
+          </nav>
         </aside>
       </section>
   
