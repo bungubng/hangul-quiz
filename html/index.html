@@ -10,7 +10,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name ="description" content="Free tool to practice recognizing korean vowels and consonants">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
 
     <title>Hangul Quiz</title>
 
@@ -22,39 +25,51 @@
 
   </head>
 
-  <main>
-    <body>
+  <body>
+    <noscript> You need to enable javascript to use this quiz.</noscript>
+    <main>
 
       <header> 
         <h1>Hangul Practice Quiz</h1> 
       </header>
 
-      <div class="options">
-        <h2>
-          Mode
-        </h2>
-          <p>    
-            <button type="button" id="vowel-button">Vowels</button>
-            <button type="button" id="consonant-button">Consonants</button>
-        <!--<button type="button">Syllable blocks</button> -->
-          </p>
+      <div class="blurb-text"> 
+        A free tool to practice recognizing hangul letters.<br>
+        Choose what you want to practice and how you want to answer.
       </div>
 
-      <div class="options">
-        <h2>
-          Input type
-        </h2>
-          <p>    
-            <button type="button" id="text-button">Text</button>
-            <button type="button" id="button-button">Button</button>
-        <!--<button type="button">Speech</button>-->
+      <div class="practice-settings">
+        <div class="practice-settings-row"> 
+          <div class="practice-options"> 
+            <h2>
+              Mode
+            </h2>
+
+            <div class="option-buttons">    
+              <button type="button" id="vowel-button">Vowels</button>
+              <button type="button" id="consonant-button">Consonants</button>
+              <!--<button type="button">Syllable blocks</button> -->
+            </div>
+          </div>
+
+          <div class="input-options"> 
+            <h2>
+              Input type
+            </h2>
+
+            <div class="option-buttons">
+                <button type="button" id="text-button">Text</button>
+                <button type="button" id="button-button">Button</button>
+                <!--<button type="button">Speech</button>-->
+            </div>
+          </div>
+        </div>
+        
+        <div class="start-button"> 
+          <p> 
+            <button type="button" id="start-button">Start quiz!</button> 
           </p>
         </div>
-
-      <div class="start-button"> 
-        <p> 
-          <button type="button" id="start-button">Start quiz!</button> 
-        </p>
       </div>
 
       <section>
@@ -62,16 +77,14 @@
           <button type="button">sidebar-button</button>
           <nav aria-label="sidebar-nav">
             <ul>
-              <li><a href="/">Quiz</a></li>
-              <li><a href="/about.html">About</a></li>
-              <li></li>
+              <li><a href="about.html">About</a></li>
             </ul>
           </nav>
         </aside>
       </section>
   
-    </body>
+    </main>
 
-  </main>
+  </body>
 
 </html>

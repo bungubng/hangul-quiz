@@ -3,12 +3,65 @@
 
 
 
-p {
-    /*color: #0A090C;  onyx */
-    /* porcelain #FCFBF4*/
+body {
+    color: #0A090C;
+    font-family: "Noto Sans KR", sans-serif;
+
+    text-align: center;
 }
 
 header {
-    padding: 25;
-    font-size: 30px;
+    text-align: center;
+    padding: 1rem;
+    font-size: 20px;
+}
+
+.blurb-text {
+    font-size: 11px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 1rem;
+    transform: translateX(-100%);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.option-buttons button {
+    font-family: inherit;
+    font-size: 16px;
+    border-radius: 2rem;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option-buttons.hover {
+    background-color: cornflowerblue;
+}
+
+/* overall container, including start button */
+.practice-settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* flexbox to put the settings in a row*/
+.practice-settings-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4rem;
+}
+/* option buttons in a column */
+.option-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
