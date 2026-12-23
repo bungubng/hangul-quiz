@@ -2,47 +2,62 @@
 
 
 
-// user quiz settings
-const Mode = Object.freeze({
-  VOWEL: "VOWEL",
-  CONSONANTS: "CONSONANTS",
-  WORD_BLOCKS: "WORD_BLOCKS"
-});
 
-const InputType = Object.freeze({
-  TEXT: "TEXT",
-  BUTTON: "BUTTON",
-  SPEECH: "SPEECH"
-});
+// input var
+const status = { 
+    B: 'B', 
+    T: 'T'
+};
 
-let currentMode = Mode.VOWEL;
-let currentInputType = InputType.BUTTON;
-
-
-// buttons
+// grab buttons from the menu page
 const vowelButton = document.getElementById("vowel-button");
 const consonantButton = document.getElementById("consonant-button");
 const textButton = document.getElementById("text-button");
 const buttonButton = document.getElementById("button-button");
 const startButton = document.getElementById("start-button");
 
+// button event listeners
+vowelButton.addEventListener("click", handleVowelButton);
+consonantButton.addEventListener("click", handleConsonantButton);
+textButton.addEventListener("click", handleTextButton);
+buttonButton.addEventListener("click", handleButtonButton);
+startButton.addEventListener("click", handleStartButton);
+
+// button functions
 function handleVowelButton() {
-  currentMode = Mode.VOWEL;
-  //also change visual css to reflect button press
+
+  vowelButton.classList.toggle('clicked');
+  console.log("mode: ", currentMode);
 }
 
 function handleConsonantButton() {
-  currentMode = Mode.CONSONANTS;
+
+  consonantButton.classList.toggle('clicked');
+  console.log("mode: ", currentMode);
 }
 
 function handleTextButton() {
-  currentInputType = InputType.TEXT;
+
+  textButton.classList.toggle('clicked');
+  console.log("mode: ", currentInputType);
 }
 
 function handleButtonButton() {
-  currentInputType = InputType.BUTTON
+
+  buttonButton.classList.toggle('clicked');
+  console.log("mode: ", currentInputType);
 }
 
-function startButton() {
-  buttonButton.addEventListener('startClick')
+function handleStartButton() {
+  
+  startButton.classList.toggle('clicked');
+  console.log("start button pressed with mode, input type: ", currentMode, currentInputType);
+  window.location.href = "quiz.html";
+}
+
+// checking if user is allowed to start
+function readyCheck() {
+  if (vowelButton.classList.contains("clicked") && (consonantButton.classList.contains("clicked"))) {
+//check if there is an input checked and a mode selected
+  }
 }

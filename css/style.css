@@ -3,24 +3,47 @@
 
 
 
+html {
+    font-size: 120%;
+}
+
+
 body {
     color: #0A090C;
     font-family: "Noto Sans KR", sans-serif;
-
     text-align: center;
 }
 
 header {
     text-align: center;
     padding: 1rem;
-    font-size: 20px;
+    font-size: 1.3rem;
 }
 
 .blurb-text {
-    font-size: 11px;
+    font-size: .7rem;
+}
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 2rem;
+    background-color: rgba(129, 167, 236, 0.391);
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    cursor: pointer;
+    background-color: cornflowerblue;
+}
+
+button.clicked {
+    background-color: cornflowerblue;
 }
 
 .sidebar {
+    display: flex;
+    background: transparent;
     position: fixed;
     top: 0;
     left: 1rem;
@@ -31,17 +54,11 @@ header {
     transform: translateX(0);
 }
 
-.option-buttons button {
-    font-family: inherit;
-    font-size: 16px;
+.start-button button {
+    margin-top: 2rem;
+    font-size: 1rem;
     border-radius: 2rem;
-
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.option-buttons.hover {
-    background-color: cornflowerblue;
+    min-width: 4rem;
 }
 
 /* overall container, including start button */
@@ -50,6 +67,7 @@ header {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    margin: 1rem;
 }
 
 /* flexbox to put the settings in a row*/
