@@ -7,7 +7,7 @@ html {
     font-size: 120%;
 }
 
-
+/* text */
 body {
     color: #0A090C;
     font-family: "Noto Sans KR", sans-serif;
@@ -24,15 +24,18 @@ header {
     font-size: .7rem;
 }
 
+/* buttons */
 button {
     font-family: inherit;
     font-size: 1rem;
+    letter-spacing: 0.013em;
+
     border-radius: 2rem;
     background-color: rgba(129, 167, 236, 0.391);
     transition: background-color 0.2s ease;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     cursor: pointer;
     background-color: cornflowerblue;
 }
@@ -41,6 +44,23 @@ button.clicked {
     background-color: cornflowerblue;
 }
 
+.start-button button {
+    margin-top: 1.7rem;
+    font-size: 1.2rem;
+    border-radius: 2rem;
+    min-width: 5rem;
+    min-height: 3rem;
+}
+
+.start-button:hover:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.option-buttons button {
+    min-width: 7rem;
+}
+
+/* sidebar */
 .sidebar {
     display: flex;
     background: transparent;
@@ -52,13 +72,6 @@ button.clicked {
 
 .sidebar.open {
     transform: translateX(0);
-}
-
-.start-button button {
-    margin-top: 2rem;
-    font-size: 1rem;
-    border-radius: 2rem;
-    min-width: 4rem;
 }
 
 /* overall container, including start button */
