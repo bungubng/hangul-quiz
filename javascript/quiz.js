@@ -3,9 +3,35 @@
 
 
 
+// grab user input from session storage 
 const qVowelsChosen = sessionStorage.getItem("vowelsChosen") === "true"; 
 const qConsonantsChosen = sessionStorage.getItem("consonantsChosen") === "true";            // null if missing
 const userInputType = sessionStorage.getItem("inputType");
+
+// shuffle function (fisher-yates shuffle)
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+// blurb text based on input type
+let explanationText = document.getElementById("blurb-text");
+console.log(userInputType);
+
+if (userInputType === "1") {
+    explanationText.textContent = "Type the letter's romanization below.";
+}
+
+else if (userInputType === "2") {
+    explanationText.textContent = "Press the button that corresponds to the letter's romanization.";
+}
+
+else {
+    explanationText.textContent = "an error occured when trying to fetch the quiz.";
+}
 
 // question class
 class Q {
@@ -76,4 +102,40 @@ else if (!qVowelsChosen && qConsonantsChosen) {
     quizBank = Qbank.filter(Q => Q.category === "consonant");
 }
 
-console.log("quizBank: ", quizBank);
+// display the quiz questions
+function displayQuiz() {
+    let curQuestion;
+    let i = 0;
+    let quizLength = quizBank.length; 
+    shuffle(quizBank);
+
+    curQuestion = quizBank.shift();
+    //call show question
+    //call get input
+    //call handle ans
+    //get next question (handle dequeue or shift or whatever)
+}
+
+function showQuestion() {
+
+}
+
+function handleAns() {
+
+    //update queue, update # correct answers
+}
+
+function getTextInput() {
+
+    // trim spaces and lowercase the answer 
+    //pass handleAns the text that the user typed
+
+}
+
+function getButtonInput() {
+
+    //pass handleAns the user's button input as text
+}
+
+
+//at the end display how many times a question was gotten wrong, then suggest to retry with only the difficult ones (later)

@@ -5,8 +5,8 @@
 
 // variables
 const inputType = Object.freeze({ 
-    B: 'B', 
-    T: 'T'
+    B: 2, 
+    T: 1
 });
 let selectedInputType = null;
 let vowelsChosen, consonantsChosen = false;
@@ -77,11 +77,5 @@ function readyCheck() {
   (selectedInputType === inputType.B || selectedInputType === inputType.T)) { 
     readyState = true;
   }
-
-  else if ((consonantsChosen === null && vowelsChosen === null) && 
-  ((selectedInputType !== inputType.B) && (selectedInputType !== inputType.T))) {
-    readyState = false;
-  }
-
   startButton.disabled = !readyState;   
 }
