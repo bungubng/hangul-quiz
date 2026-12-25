@@ -2,6 +2,11 @@
 
 
 
+
+const qVowelsChosen = sessionStorage.getItem("vowelsChosen") === "true"; 
+const qConsonantsChosen = sessionStorage.getItem("consonantsChosen") === "true";            // null if missing
+const userInputType = sessionStorage.getItem("inputType");
+
 // question class
 class Q {
     constructor(letter, q_ans, category, answered) {
@@ -59,3 +64,16 @@ const Qbank = [
     new Q("ㅟ", ["wi"], "vowel"),
     new Q("ㅢ", ["ui"], "vowel")
 ];
+
+let quizBank = Qbank;
+
+// filter quiz array 
+if (qVowelsChosen && !qConsonantsChosen) {
+    quizBank = Qbank.filter(Q => Q.category === "vowel");
+}
+
+else if (!qVowelsChosen && qConsonantsChosen) {
+    quizBank = Qbank.filter(Q => Q.category === "consonant");
+}
+
+console.log("quizBank: ", quizBank);

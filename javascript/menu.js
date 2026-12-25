@@ -9,8 +9,9 @@ const inputType = Object.freeze({
     T: 'T'
 });
 let selectedInputType = null;
-let readyState = false;
 let vowelsChosen, consonantsChosen = false;
+let readyState = false;
+
 
 // grab buttons from the menu page
 const vowelButton = document.getElementById("vowel-button");
@@ -29,12 +30,14 @@ startButton.addEventListener("click", handleStartButton);
 
 // button functions
 function handleVowelButton() {
+  if (vowelsChosen && consonantsChosen === false) return;
   vowelsChosen = !vowelsChosen;
   vowelButton.classList.toggle('clicked');
   readyCheck();
 }
 
 function handleConsonantButton() {
+  if (vowelsChosen === false && consonantsChosen) return;
   consonantsChosen = !consonantsChosen;
   consonantButton.classList.toggle('clicked');
   readyCheck();
@@ -59,7 +62,13 @@ function handleButtonButton() {
 }
 
 function handleStartButton() {
-  if (readyState === true) window.location.href = "quiz.html";
+  if (readyState === true) {
+    sessionStorage.setItem("vowelsChosen", vowelsChosen);
+    sessionStorage.setItem("consonantsChosen", consonantsChosen);
+    sessionStorage.setItem("inputType", selectedInputType);
+    console.log("quiz started with vowelsChosen: ", vowelsChosen, " consonants chosen: ", consonantsChosen, " input type: ", selectedInputType);
+    window.location.href = "quiz.html";
+  }
 }
 
 // checking if user is allowed to start
@@ -76,5 +85,3 @@ function readyCheck() {
 
   startButton.disabled = !readyState;   
 }
-
-

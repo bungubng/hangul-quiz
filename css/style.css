@@ -4,7 +4,7 @@
 
 
 html {
-    font-size: 120%;
+    font-size: 150%;
 }
 
 /* text */
@@ -17,11 +17,11 @@ body {
 header {
     text-align: center;
     padding: 1rem;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
 }
 
 .blurb-text {
-    font-size: .7rem;
+    font-size: .65rem;
 }
 
 /* buttons */
