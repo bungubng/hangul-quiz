@@ -25,24 +25,28 @@
 
   </head>
 
-  <body>
+  <body class="quiz-body">
     <main> 
       <header class="quiz-header"> 
-        <h1>QUIZ SECTION</h1>
+        <h1 class="sr-only">Quiz</h1>
       </header>
 
         <div class="quiz-layout"> 
           <div id="blurb-text" class="blurb-text"></div>
-          If you get a question wrong, it will come back later. <br>
-          Keep answering until all questions are marked correct!
           <div class="display-box">
-            quiz letter question here
+              <span id="quiz-question"></span>
           </div>
 
-          <div class="ans-input">
-            input
-            </div>
+          <div class="input">
+            <form id="text-input" hidden> 
+              <input type="text" id="user-text-input" autocomplete="off" autocapitalize="none" autofocus> 
+            </form>
+
+            <div id="button-input" hidden> </div>
+          </div>
+
         </div>
+
     </main>
   </body>
 </html>
