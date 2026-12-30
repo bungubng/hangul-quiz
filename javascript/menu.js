@@ -67,7 +67,7 @@ function handleStartButton() {
     sessionStorage.setItem("consonantsChosen", consonantsChosen);
     sessionStorage.setItem("inputType", selectedInputType);
     console.log("quiz started with vowelsChosen: ", vowelsChosen, " consonants chosen: ", consonantsChosen, " input type: ", selectedInputType);
-    window.location.href = "quiz.html";
+    window.location.href = "html/quiz.html";
   }
 }
 

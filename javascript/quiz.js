@@ -8,7 +8,7 @@ const qVowelsChosen = sessionStorage.getItem("vowelsChosen") === "true";
 const qConsonantsChosen = sessionStorage.getItem("consonantsChosen") === "true";            // null if missing
 const userInputType = sessionStorage.getItem("inputType");
 
-// user answer inputs (fieldinput is the actual user input, textForm is the container)
+// html getters (fieldinput is the actual user input, textForm is the container)
 const textForm = document.getElementById("text-input");
 const fieldInput = document.getElementById("user-text-input");
 const buttonInput = document.getElementById("button-input");
@@ -22,11 +22,14 @@ textForm.addEventListener("submit", (e) => {
     handleAns(fieldInput.value);
     fieldInput.value = "";
 });
-// button input to be added 
 
 // quiz control variables
 let curQuestion;
 let questionElement = document.getElementById("quiz-question");
+
+// sound effect from u_o8xh7gwsrj on pixabay
+const correctSound = new Audio("../sound/correct_sound.mp3");
+correctSound.volume = 0.7;
 
 // shuffle function (fisher-yates shuffle from geeksbygeeks)
 function shuffle(array) {
@@ -53,7 +56,7 @@ else {
     explanationText.textContent = "• an error occured when trying to fetch the quiz input type.\n";
 }
 
-explanationText.textContent += "• If you get a question wrong, it will come back later.\n• Keep answering until all questions are marked correct!";
+explanationText.textContent += "• If you get a question wrong, it will come back later.\n• Keep answering until you get all of them correct!";
 
 // question class
 class Q {
@@ -101,7 +104,7 @@ const Qbank = [
     new Q("ㅡ", ["eu"], "vowel"),
     new Q("ㅣ", ["i"], "vowel"),
 
-    new Q("ㅐ", ["ae"], "vowel"),
+    new Q("ㅐ", ["ae"], "vowel"), 
     new Q("ㅒ", ["yae"], "vowel"),
     new Q("ㅔ", ["e"], "vowel"),
     new Q("ㅖ", ["ye"], "vowel"),
@@ -114,9 +117,10 @@ const Qbank = [
     new Q("ㅢ", ["ui"], "vowel")
 ];
 
+// filter quiz array 
+
 let quizBank = Qbank;
 
-// filter quiz array 
 if (qVowelsChosen && !qConsonantsChosen) {
     quizBank = Qbank.filter(Q => Q.category === "vowel");
 }
@@ -125,39 +129,95 @@ else if (!qVowelsChosen && qConsonantsChosen) {
     quizBank = Qbank.filter(Q => Q.category === "consonant");
 }
 
-shuffle(quizBank);
+// quiz state saving and restoring
+const saved = localStorage.getItem("quizProgress");
 
-//dispay the initial question
+if (saved !== null) {
+    const state = JSON.parse(saved);
+
+state.attempts.forEach(([letter, attempts]) => { // restore saved attempts into each object in Qbank
+    const q = Qbank.find(q => q.letter === letter);
+    if (q) q.attempts = attempts;
+});
+
+quizBank = state.remaining // for each saved letter, finds the matching question from Qbank (which has # attempts) and pushes it onto a new list (quizBank)
+    .map(letter => Qbank.find(q => q.letter === letter))
+    .filter(q => q !== undefined);
+}
+
+// dispay the initial question and shuffle
+shuffle(quizBank);
 displayQuiz();
 
+// progress bar
+let quizLen = quizBank.length;
+let numRightAns = 0;
+let width = 0;
+const bar = document.getElementById("progress-bar");
+const barContainer = document.getElementById("progress-bar-container");
+
+// main quiz flow 
 function displayQuiz() {
-    // if quizbank empty go to endpage
+
+    if (quizBank.length === 0) {
+        handleQuizEnd();
+    }
     curQuestion = quizBank.shift();
     questionElement.textContent = curQuestion.letter;
     console.log(quizBank);
-    //get next question (handle dequeue or shift or whatever)
 }
 
 function handleAns(ansString) {
 
     cleanAnsString = ansString.trim().toLowerCase();
-    console.log(curQuestion);
     console.log(curQuestion.qAns);
-    console.log(ansString);
+
     if (!curQuestion.qAns.includes(cleanAnsString)) {
         quizBank.push(curQuestion);
-        console.log("wrong answer");
+
+        barContainer.classList.add("incorrect");
+        bar.hidden = true;
+        barContainer.addEventListener("animationend", () => {
+            barContainer.classList.remove("incorrect");
+            bar.hidden = false;
+        }, {once: true});
     }
+
     else if (curQuestion.qAns.includes(cleanAnsString)) {
-        console.log("correct answer");
+        numRightAns++;
+
+        bar.classList.add("correct");
+        correctSound.currentTime = 0;
+        correctSound.play();
+
+        bar.addEventListener("animationend", () => {
+            bar.classList.remove("correct");
+        }, {once: true});
+            bar.style.width = `${width + ((numRightAns/quizLen) * 100)}%`;
     }
+
+    saveProgress();
     displayQuiz();
 }
 
 function getButtonInput() {
-
     //pass handleAns the user's button input as text
 }
 
+function saveProgress() {
+    const state = {
+        vowels: qVowelsChosen,
+        consonants: qConsonantsChosen,
+        inputType: userInputType,
+        remaining: quizBank.map(q => q.letter), // saves all the letters currently inside quizBank into remaining
+        attempts: Qbank.map(q => [q.letter, q.attempts]) // maps each Q object's letter and attempts into attempts
+    };
+    localStorage.setItem("quizProgress", JSON.stringify(state));
+}
 
-//at the end display how many times a question was gotten wrong, then suggest to retry with only the difficult ones (later)
+function handleQuizEnd() {
+    quizLen = quizBank.length;
+    numRightAns = 0;
+
+    localStorage.removeItem("quizProgress");
+}

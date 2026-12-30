@@ -4,7 +4,8 @@
 
 
 html {
-    font-size: 150%;
+    font-size: 150%; 
+    background-color: #FDFAF1;
 }
 
 /* text */
@@ -53,7 +54,7 @@ button.clicked {
 
 .start-button:hover:disabled {
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.9;
 }
 .option-buttons button {
     min-width: 7rem;
@@ -129,8 +130,52 @@ button.clicked {
     line-height: 1;
 }
 
-.quiz-letter {
+.quiz-question {
     padding-bottom: .78rem;
+}
+
+/* progress bar */
+
+.progress-bar-container {
+    width: 9rem;
+    height: .55rem;
+    background-color: #E5E7EB;
+    border-radius: 3rem;
+    overflow: hidden;
+    
+    border-color: #0A090C;
+    border-style: solid;
+    border-width: 0.01rem;
+}
+
+.progress-bar {
+    width: 0%;
+    height: .55rem;
+    overflow: hidden;
+
+    transition: width 0.2s ease-out;
+}
+
+.progress-bar.correct {
+    background-color: cornflowerblue;
+}
+
+.progress-bar-container.incorrect {
+    background-color: #FF0033;
+    animation: tilt-shake 0.2s ease-in-out 0.1s;
+}
+
+@keyframes tilt-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+/* input box styling*/
+input[type="text"] {
+    font-family: inherit;
+    box-sizing: border-box;
+    width: 30%;
 }
 
 /* hide quiz header */
@@ -151,6 +196,6 @@ button.clicked {
 }
 
 .blurb-text {
-    font-size: .55rem;
+    font-size: .5rem;
     white-space: pre-line;
 }
