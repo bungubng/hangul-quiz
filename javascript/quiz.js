@@ -185,10 +185,9 @@ function handleAns(ansString) {
 
     else if (curQuestion.qAns.includes(cleanAnsString)) {
         numRightAns++;
-
+        correctSound.play();
         bar.classList.add("correct");
         correctSound.currentTime = 0;
-        correctSound.play();
 
         bar.addEventListener("animationend", () => {
             bar.classList.remove("correct");
