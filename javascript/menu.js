@@ -79,3 +79,9 @@ function readyCheck() {
   }
   startButton.disabled = !readyState;   
 }
+
+window.addEventListener("pageshow", (e) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});

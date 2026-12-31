@@ -60,11 +60,10 @@ explanationText.textContent += "• If you get a question wrong, it will come ba
 
 // question class
 class Q {
-    constructor(letter, qAns, category, answered, attempts) {
+    constructor(letter, qAns, category, attempts) {
     this.letter = letter;
     this.qAns = qAns;
     this.category = category;
-    this.answered = false;
     this.attempts = 0;
     }
 };
@@ -129,26 +128,6 @@ else if (!qVowelsChosen && qConsonantsChosen) {
     quizBank = Qbank.filter(Q => Q.category === "consonant");
 }
 
-// quiz state saving and restoring
-const saved = localStorage.getItem("quizProgress");
-
-if (saved !== null) {
-    const state = JSON.parse(saved);
-
-state.attempts.forEach(([letter, attempts]) => { // restore saved attempts into each object in Qbank
-    const q = Qbank.find(q => q.letter === letter);
-    if (q) q.attempts = attempts;
-});
-
-quizBank = state.remaining // for each saved letter, finds the matching question from Qbank (which has # attempts) and pushes it onto a new list (quizBank)
-    .map(letter => Qbank.find(q => q.letter === letter))
-    .filter(q => q !== undefined);
-}
-
-// dispay the initial question and shuffle
-shuffle(quizBank);
-displayQuiz();
-
 // progress bar
 let quizLen = quizBank.length;
 let numRightAns = 0;
@@ -156,11 +135,16 @@ let width = 0;
 const bar = document.getElementById("progress-bar");
 const barContainer = document.getElementById("progress-bar-container");
 
+// dispay the initial question and shuffle
+shuffle(quizBank);
+displayQuiz();
+
 // main quiz flow 
 function displayQuiz() {
 
     if (quizBank.length === 0) {
         handleQuizEnd();
+        return;
     }
     curQuestion = quizBank.shift();
     questionElement.textContent = curQuestion.letter;
@@ -194,8 +178,6 @@ function handleAns(ansString) {
         }, {once: true});
             bar.style.width = `${width + ((numRightAns/quizLen) * 100)}%`;
     }
-
-    saveProgress();
     displayQuiz();
 }
 
@@ -203,20 +185,21 @@ function getButtonInput() {
     //pass handleAns the user's button input as text
 }
 
-function saveProgress() {
-    const state = {
-        vowels: qVowelsChosen,
-        consonants: qConsonantsChosen,
-        inputType: userInputType,
-        remaining: quizBank.map(q => q.letter), // saves all the letters currently inside quizBank into remaining
-        attempts: Qbank.map(q => [q.letter, q.attempts]) // maps each Q object's letter and attempts into attempts
-    };
-    localStorage.setItem("quizProgress", JSON.stringify(state));
-}
 
 function handleQuizEnd() {
-    quizLen = quizBank.length;
-    numRightAns = 0;
+    
 
-    localStorage.removeItem("quizProgress");
+
+
+    quizLen = 0;
+    numRightAns = 0;
 }
+
+// if page got refreshed, send back to menu
+window.addEventListener('pageshow', () => {
+  const navEntry = performance.getEntriesByType('navigation')[0];
+  
+  if (navEntry && navEntry.type === 'reload') {
+    window.location.replace("../index.html");
+  }
+});

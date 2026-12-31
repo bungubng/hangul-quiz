@@ -10,19 +10,29 @@ html {
 
 /* text */
 body {
+    display: flex;
     color: #0A090C;
     font-family: "Noto Sans KR", sans-serif;
     text-align: center;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: .0001rem;
 }
 
 header {
     text-align: center;
-    padding: 1rem;
+    padding: .1rem;
     font-size: 1.1rem;
 }
 
 .blurb-text {
-    font-size: .65rem;
+    font-size: .6rem;
+    white-space: pre-line;
 }
 
 /* buttons */
@@ -46,7 +56,7 @@ button.clicked {
 }
 
 .start-button button {
-    margin-top: 1.7rem;
+    margin-top: 1.3rem;
     font-size: 1.2rem;
     min-width: 5rem;
     min-height: 3rem;
@@ -80,8 +90,7 @@ button.clicked {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    margin: 1rem;
+    margin: .5rem;
 }
 
 /* flexbox to put the settings in a row*/
@@ -91,6 +100,7 @@ button.clicked {
     align-items: center;
     gap: 4rem;
 }
+
 /* option buttons in a column */
 .option-buttons {
     display: flex;
@@ -193,9 +203,4 @@ input[type="text"] {
 
 .quiz-body {
     padding-top: 2rem;
-}
-
-.blurb-text {
-    font-size: .5rem;
-    white-space: pre-line;
 }
